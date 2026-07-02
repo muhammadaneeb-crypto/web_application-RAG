@@ -11,12 +11,20 @@ from langchain.agents import create_agent
 load_dotenv()
 st.set_page_config(page_title="AI Search Agent", page_icon="⚡", layout="wide")
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+try:
+    GROQ_API_KEY = st.secrets.get("GROQ_API_KEY")
+except Exception:
+    GROQ_API_KEY = None
+if not GROQ_API_KEY:
+    GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 
 if not GROQ_API_KEY:
     st.error(
-        "GROQ_API_KEY not found. Create a `.env` file next to this script with:\n\n"
-        "GROQ_API_KEY=your_key_here"
+        "GROQ_API_KEY not found.\n\n"
+        "- **Local run:** create a `.env` file next to this script with:\n"
+        "  `GROQ_API_KEY=your_key_here`\n\n"
+        "- **Streamlit Cloud:** add it under App settings → Secrets as:\n"
+        "  `GROQ_API_KEY = \"your_key_here\"`"
     )
     st.stop()
 
