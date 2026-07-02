@@ -1,0 +1,7 @@
+streamlit
+langchain
+langgraph
+langchain-groq
+langchain-community
+python-dotenv
+ddgs
